@@ -1,0 +1,58 @@
+{
+  "inicio": "2026-12-13T17:57:27.416Z",
+  "escopo": "Demo sintético em loopback; pré-validação, não substitui o aceite humano.",
+  "casos": [
+    {
+      "id": "QA01",
+      "titulo": "Visitante não entra com senha errada",
+      "esperado": "Visitante não entra com senha errada",
+      "inicio": "2026-12-13T17:57:27.959Z",
+      "status": "Falhou",
+      "observado": "O navegador não confirmou todas as condições do critério.",
+      "nota": "Confira a etapa e a evidência; detalhes brutos não são incluídos.",
+      "evidencia": "QA01.png",
+      "sha256": "ddd4342fd50d9ab8abfa907106034758c44167c369b409dc7d78680bc50897ca",
+      "url": "http://127.0.0.1:42429/",
+      "fim": "2026-12-13T17:57:34.148Z"
+    },
+    {
+      "id": "QA02",
+      "titulo": "Etapa dependente não executada",
+      "status": "Não executado",
+      "fim": "2026-12-13T17:57:34.148Z"
+    },
+    {
+      "id": "QA03",
+      "titulo": "Etapa dependente não executada",
+      "status": "Não executado",
+      "fim": "2026-12-13T17:57:34.148Z"
+    },
+    {
+      "id": "QA04",
+      "titulo": "Etapa dependente não executada",
+      "status": "Não executado",
+      "fim": "2026-12-13T17:57:34.148Z"
+    },
+    {
+      "id": "QA05",
+      "titulo": "Etapa dependente não executada",
+      "status": "Não executado",
+      "fim": "2026-12-13T17:57:34.148Z"
+    },
+    {
+      "id": "QA06",
+      "titulo": "Etapa dependente não executada",
+      "status": "Não executado",
+      "fim": "2026-12-13T17:57:34.148Z"
+    },
+    {
+      "id": "QA07",
+      "titulo": "Etapa dependente não executada",
+      "status": "Não executado",
+      "fim": "2026-12-13T17:57:34.148Z"
+    }
+  ],
+  "ambiente": "http://127.0.0.1:42429",
+  "navegador": "Chromium 158.0.8127.0",
+  "fim": "2026-12-13T17:57:34.148Z"
+}

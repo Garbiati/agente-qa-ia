@@ -1,0 +1,93 @@
+{
+  "inicio": "2026-12-13T17:57:24.828Z",
+  "escopo": "Demo sintético em loopback; pré-validação, não substitui o aceite humano.",
+  "casos": [
+    {
+      "id": "QA01",
+      "titulo": "Visitante não entra com senha errada",
+      "esperado": "Visitante não entra com senha errada",
+      "inicio": "2026-12-13T17:57:25.443Z",
+      "status": "Passou",
+      "observado": "Condições do critério observadas no navegador.",
+      "evidencia": "QA01.png",
+      "sha256": "43799fb8b22644b92d97ef42f60c84ac5821ea3370d76228f38d690803f09826",
+      "url": "http://127.0.0.1:45205/",
+      "fim": "2026-12-13T17:57:25.751Z"
+    },
+    {
+      "id": "QA02",
+      "titulo": "Emissor entra e gera convite real",
+      "esperado": "Emissor entra e gera convite real",
+      "inicio": "2026-12-13T17:57:25.751Z",
+      "status": "Passou",
+      "observado": "Condições do critério observadas no navegador.",
+      "evidencia": "QA02.png",
+      "sha256": "27110625738addd5e7fb8b27a11303dd91b54120be8d183426cf399bf9e55375",
+      "url": "http://127.0.0.1:45205/",
+      "fim": "2026-12-13T17:57:25.948Z"
+    },
+    {
+      "id": "QA03",
+      "titulo": "Senhas divergentes não criam conta nem consomem convite",
+      "esperado": "Senhas divergentes não criam conta nem consomem convite",
+      "inicio": "2026-12-13T17:57:25.949Z",
+      "status": "Passou",
+      "observado": "Condições do critério observadas no navegador.",
+      "evidencia": "QA03.png",
+      "sha256": "9f5c20be7b5e648721480f45fe72b854661c20161af929ab13f0bc5c0dc8b94c",
+      "url": "http://127.0.0.1:45205/",
+      "fim": "2026-12-13T17:57:26.135Z"
+    },
+    {
+      "id": "QA04",
+      "titulo": "Convite válido cria conta e abre sessão",
+      "esperado": "Convite válido cria conta e abre sessão",
+      "inicio": "2026-12-13T17:57:26.135Z",
+      "status": "Passou",
+      "observado": "Condições do critério observadas no navegador.",
+      "evidencia": "QA04.png",
+      "sha256": "50baa0d411c675baafcc8f60fa86c4d77448412432639135e9ac5874adf5b5cb",
+      "url": "http://127.0.0.1:45205/",
+      "fim": "2026-12-13T17:57:26.278Z"
+    },
+    {
+      "id": "QA05",
+      "titulo": "Mesmo convite não cria outra conta",
+      "esperado": "Mesmo convite não cria outra conta",
+      "inicio": "2026-12-13T17:57:26.278Z",
+      "status": "Passou",
+      "observado": "Condições do critério observadas no navegador.",
+      "evidencia": "QA05.png",
+      "sha256": "61ea1ecfb8894e7a09bf37d6c7ee08b8bdfd7ef43ba6ed35806fd31363835b88",
+      "url": "http://127.0.0.1:45205/",
+      "fim": "2026-12-13T17:57:26.460Z"
+    },
+    {
+      "id": "QA06",
+      "titulo": "Duas sessões trocam mensagens pelo WebSocket",
+      "esperado": "Duas sessões trocam mensagens pelo WebSocket",
+      "inicio": "2026-12-13T17:57:26.460Z",
+      "status": "Passou",
+      "observado": "Condições do critério observadas no navegador.",
+      "evidencia": "QA06.png",
+      "sha256": "b50a45a4e83656d5381c2da3d680d33c98cb8910f1686ef50469a6351cfa54a8",
+      "url": "http://127.0.0.1:45205/",
+      "fim": "2026-12-13T17:57:26.682Z"
+    },
+    {
+      "id": "QA07",
+      "titulo": "Sair e entrar recupera uma ocorrência de cada mensagem",
+      "esperado": "Sair e entrar recupera uma ocorrência de cada mensagem",
+      "inicio": "2026-12-13T17:57:26.682Z",
+      "status": "Passou",
+      "observado": "Condições do critério observadas no navegador.",
+      "evidencia": "QA07.png",
+      "sha256": "3922397c9ccb4f1223b988ef6882dc04b77eaa260373ca68b9e2fdac943d9b01",
+      "url": "http://127.0.0.1:45205/",
+      "fim": "2026-12-13T17:57:26.897Z"
+    }
+  ],
+  "ambiente": "http://127.0.0.1:45205",
+  "navegador": "Chromium 158.0.8127.0",
+  "fim": "2026-12-13T17:57:26.897Z"
+}
