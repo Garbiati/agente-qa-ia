@@ -1,1 +1,18 @@
-{"name":"agente-qa-ia","version":"0.1.0","private":true,"type":"module","scripts":{"start":"node projeto-demo/server.mjs","test":"node qa.mjs"},"engines":{"node":">=22"},"dependencies":{"playwright-core":"^1.66.0","ws":"^8.23.2"}}
+{
+  "name": "agente-qa-ia",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node projeto-demo/server.mjs",
+    "test": "node qa.mjs",
+    "test:fast": "node qa.mjs --fast"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "ws": "^8.23.2"
+  }
+}

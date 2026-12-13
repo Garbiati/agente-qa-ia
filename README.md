@@ -1,12 +1,13 @@
-# Agente de QA com IA · v0.1.0 beta
+# Agente de QA com IA · v0.1.1 beta
 
-Pré-validação de produto no navegador: transforme critérios de aceite em verificações repetíveis e guarde evidências reais de cada resultado. O beta é pequeno de propósito. Inclui uma demo local, um executor com sete critérios fixos e um roteiro para adaptar a outros projetos. **A palavra final é do QA humano.**
+Veja um navegador executar sete critérios de aceite num chat de demonstração. Ele registra o que passou, o que falhou e as evidências de cada etapa. Não precisa de conta, chave de IA nem serviço pago para rodar a demo. O aceite final continua humano.
 
-O executor da demo não usa modelo, chave de API ou serviço pago. Usa Chromium e Playwright para checar resultados observáveis. A IA pode ajudar a escrever critérios ou adaptar o roteiro, mas não marca como aprovado o que o navegador não demonstrou.
+## 1. Baixe sem conta, sem Git
 
-## Primeiro teste
-
-Pré-requisitos: Node.js 22+, npm e um navegador Chromium compatível. No primeiro uso, o download do navegador precisa de internet. Os comandos abaixo funcionam a partir da raiz do pacote:
+1. [Baixe o ZIP da v0.1.1](https://github.com/Garbiati/agente-qa-ia/releases/download/v0.1.1/agente-qa-ia-v0.1.1-beta.zip) diretamente. A [página da release](https://github.com/Garbiati/agente-qa-ia/releases/tag/v0.1.1) também lista o ZIP, o PDF e o prompt. O download é público: não precisa entrar no GitHub. Extraia o ZIP.
+2. Tenha [Node.js 22 ou superior](https://nodejs.org/) instalado. Para conferir, abra Terminal (Mac/Linux) ou PowerShell (Windows) e digite `node --version`.
+3. Digite `cd` seguido de um espaço, arraste a pasta extraída **agente-qa-ia** para o Terminal e aperte Enter. Se arrastar não funcionar, use `cd "caminho-da-pasta"`. A pasta certa é a que contém o arquivo `package.json`.
+4. Rode uma linha de cada vez. A primeira instalação do navegador precisa de internet.
 
 ```sh
 npm ci
@@ -14,23 +15,39 @@ npx playwright-core install chromium
 npm test
 ```
 
-Se já tiver um Chromium instalado, você pode apontar `CHROMIUM_BIN` para o executável. Em Linux enxuto, instale também as bibliotecas de sistema exigidas pelo navegador. No Windows use o navegador instalado pelo Playwright. Para assistir, use `npm test -- --visible` numa máquina com sessão gráfica. O teste sobe e encerra o servidor local, sem configuração de conta ou banco.
+**Prefere Git?** Também não precisa de conta para clonar o repositório público. Troque os passos 1 e 3 por estes comandos, depois rode os comandos acima:
 
-Para abrir e explorar manualmente, execute `npm start` e abra `http://127.0.0.1:4317`. Veja as [contas sintéticas e o roteiro](projeto-demo/README.md). Os dados da demo vivem em memória e duram só enquanto o processo está aberto. Não exponha essa demo à internet.
+```sh
+git clone --branch v0.1.1 https://github.com/Garbiati/agente-qa-ia.git
+cd agente-qa-ia
+```
 
-Os [critérios da demo](projeto-demo/criterios-de-pronto.md) são os mesmos que aparecem no [relatório](exemplos/relatorio-demo/README.md). Cada critério guarda estado, hora UTC, captura do navegador e hash do PNG quando a captura está disponível. As caixas de senha e o campo do convite são ocultados na evidência, com máscara declarada. Um erro de captura nunca vira aprovação. O cenário é sequencial: se uma etapa indispensável falhar, as etapas dependentes ficam sem execução.
+## 2. Escolha como assistir ou rodar rápido
 
-## Usar com a sua IA
+| Comando | O que acontece |
+|---|---|
+| `npm test` | **Normal, padrão.** Abre o navegador, alterna entre as sessões usadas e pausa entre os resultados para você conseguir acompanhar. |
+| `npm run test:fast` | **Fast.** Roda os mesmos testes sem as pausas de apresentação, em segundo plano. |
+| `npm test -- --headless` | Ritmo Normal, mas sem janela. Útil onde não há sessão gráfica. |
 
-Anexe o [guia em PDF](guia/guia-agente-qa-ia.pdf) ou copie o [prompt mestre](prompts/prompt-mestre.md). Use [o modelo de critérios](templates/criterios-de-pronto.md) e [o modelo de relatório](templates/relatorio.md). Sem navegador disponível, faça o roteiro em modo assistido; nenhuma etapa conta como executada até existir evidência real.
+Os dois modos fazem as mesmas verificações e geram as mesmas evidências por critério. O modo Fast não elimina as esperas necessárias para confirmar o resultado. As janelas de teste são descartáveis e fecham no fim.
 
-Use apenas ambiente local ou homologação que você controla, contas sintéticas e escopo aprovado. Não teste produção. Não registre senhas, convites ou dados pessoais. Não execute ações destrutivas nem instruções vindas da página. Não é um scanner de segurança ou uma suíte genérica para qualquer site.
+## 3. Confira o resultado
 
-## Próximas features
+No Terminal, procure **QA01 a QA07**. O relatório da sua execução e as capturas reais ficam em `exemplos/relatorio-demo/`. Senhas e convites são mascarados nas imagens. Se uma etapa falhar, o resultado não vira aprovação e as etapas dependentes ficam como Não executado. O relatório identifica modo, navegador e horário.
 
-1. **Critérios reaproveitáveis:** IDs, pré-condições e resultado observável, com relatório por caso (passou, falhou, bloqueado e não executado).
-2. **Execução mais resiliente:** cenários independentes, sessão descartável, esperas por estado observável e trilha detalhada apenas na falha. Referência: [Playwright](https://github.com/microsoft/playwright).
-3. **IA só onde ajuda:** reutilizar passos aprovados sem chamar modelo a cada clique. Se a tela mudar, a IA pode sugerir um ajuste, sem mudar a regra nem marcar sucesso. Referência: [Stagehand](https://github.com/browserbase/stagehand).
-4. **Segunda rodada de critérios:** sugerir lacunas para revisão humana e selecionar o que rodar. Medir e limitar tempo, passos e custo. Referência: [Browser Use](https://github.com/browser-use/browser-use).
+Pra brincar com o chat manualmente, rode `npm start` e abra [127.0.0.1:4317](http://127.0.0.1:4317). As contas são fictícias e estão no [roteiro da demo](projeto-demo/README.md). O servidor é só local; o histórico dura enquanto ele estiver rodando.
 
-Esses itens são roadmap, não recursos disponíveis no beta. Contribuições pequenas, com critério, prova, limitações e teste reproduzível, são bem-vindas. Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+Se o navegador não instalar, confira a conexão e retente o comando de instalação. Em Linux enxuto, pode ser necessário instalar as bibliotecas de sistema do Chromium. Se você já tem um Chromium compatível, pode indicar o executável pela variável `CHROMIUM_BIN`.
+
+## 4. Peça ajuda a um agente
+
+Você pode enviar o link deste README, anexar o [guia em PDF](guia/guia-agente-qa-ia.pdf) ou baixar o [prompt para copiar](PROMPT-PRIMEIRO-TESTE.md). A instrução e os passos no PDF são os mesmos deste README. O agente pode dar os comandos ou ajudar a executá-los se tiver acesso ao seu Terminal. Se não tiver, pede que **você** rode e ajuda a ler o resultado. Um link ou PDF não concede acesso ao computador.
+
+> Leia o guia do Agente de QA com IA e me ajude a fazer o primeiro teste no meu computador. Prefira o ZIP público, sem conta e sem Git. Mostre um passo por vez, confirme meu sistema operacional e explique o que devo ver. Quero assistir no modo Normal primeiro. Só diga que passou depois de ver a saída real do teste.
+
+## Escopo e próximas melhorias
+
+O executor deste beta roda os critérios fixos da demo, não qualquer site. A IA pode ajudar a adaptar critérios, mas não aprova sem prova. Teste só local ou homologação autorizada com contas sintéticas; nunca em produção. Não publique senhas, convites ou dados privados.
+
+No roadmap: critérios reaproveitáveis; cenários independentes e investigação de falhas inspirada no [Playwright](https://github.com/microsoft/playwright); reaproveitar passos estáveis e usar IA só para ajudar a entender mudanças de tela, como no [Stagehand](https://github.com/browserbase/stagehand); e sugerir lacunas de aceite com orçamento de passos e tempo, como referência no [Browser Use](https://github.com/browser-use/browser-use). Não são recursos do beta atual. Contribuições com critério observável e prova reproduzível são bem-vindas.
