@@ -7,3 +7,5 @@
 > Descubra se estou no Mac, no Linux ou no Windows. Confira se tenho Node.js 22 ou superior com `node --version` e indique a pasta extraída que contém `package.json`. Mostre um passo por vez. Rode `npm ci`, depois `npx playwright-core install chromium`, depois `npm test`. Só execute no meu Terminal se tiver acesso autorizado. Caso contrário, me dê um comando por vez e espere eu te mandar a saída.
 >
 > Quero assistir no modo Normal primeiro: `npm test` deixa o navegador visível e pausa entre as etapas. Pra uma repetição rápida, use `npm run test:fast`. Diga o que devo ver no fim (QA01 a QA07 e relatório em `exemplos/relatorio-demo/`), e não invente resultado se não vir a saída real. Antes de rodar, confirme que a demo é local. Use apenas os dados de teste da demo; não acesse produção.
+
+Se a demo te ajudou, [deixa uma ⭐ no repositório](https://github.com/Garbiati/agente-qa-ia) — é assim que outros QAs encontram o projeto.

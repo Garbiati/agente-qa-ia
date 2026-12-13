@@ -1,6 +1,21 @@
 # Agente de QA com IA · v0.1.1 beta
 
-Veja um navegador executar sete critérios de aceite num chat de demonstração. Ele registra o que passou, o que falhou e as evidências de cada etapa. Não precisa de conta, chave de IA nem serviço pago para rodar a demo. O aceite final continua humano.
+**Teste 100% dos critérios de aceite antes do QA — com evidência de cada etapa. O aceite final continua humano.**
+
+Aqui, 100% se refere aos critérios configurados no roteiro, não à cobertura total de um produto.
+
+[**Baixar o prompt do primeiro teste**](https://raw.githubusercontent.com/Garbiati/agente-qa-ia/main/PROMPT-PRIMEIRO-TESTE.md) · [**Baixar o ZIP da demo**](https://github.com/Garbiati/agente-qa-ia/releases/download/v0.1.1/agente-qa-ia-v0.1.1-beta.zip) · [**Baixar o guia em PDF**](https://github.com/Garbiati/agente-qa-ia/releases/download/v0.1.1/guia-agente-qa-ia.pdf)
+
+## Como funciona em 5 minutos
+
+*Visão rápida do fluxo. O tempo de instalação depende do seu computador e da conexão.*
+
+1. Baixe o prompt do primeiro teste.
+2. Cole o prompt no seu agente e siga o passo a passo para baixar e preparar a demo.
+3. Rode `npm test` no modo **Normal** para acompanhar o navegador.
+4. Abra o relatório em `exemplos/relatorio-demo/` e confira as evidências.
+
+Não precisa de conta no GitHub, Git ou chave de IA para rodar a demo.
 
 ## 1. Baixe sem conta, sem Git
 
@@ -42,7 +57,7 @@ Se o navegador não instalar, confira a conexão e retente o comando de instala�
 
 ## 4. Peça ajuda a um agente
 
-Você pode enviar o link deste README, anexar o [guia em PDF](guia/guia-agente-qa-ia.pdf) ou baixar o [prompt para copiar](PROMPT-PRIMEIRO-TESTE.md). A instrução e os passos no PDF são os mesmos deste README. O agente pode dar os comandos ou ajudar a executá-los se tiver acesso ao seu Terminal. Se não tiver, pede que **você** rode e ajuda a ler o resultado. Um link ou PDF não concede acesso ao computador.
+Você pode enviar o link deste README, anexar o [guia em PDF](guia/guia-agente-qa-ia.pdf) ou baixar o [prompt para copiar](https://raw.githubusercontent.com/Garbiati/agente-qa-ia/main/PROMPT-PRIMEIRO-TESTE.md). A instrução e os passos no PDF são os mesmos deste README. O agente pode dar os comandos ou ajudar a executá-los se tiver acesso ao seu Terminal. Se não tiver, pede que **você** rode e ajuda a ler o resultado. Um link ou PDF não concede acesso ao computador.
 
 > Leia o guia do Agente de QA com IA e me ajude a fazer o primeiro teste no meu computador. Prefira o ZIP público, sem conta e sem Git. Mostre um passo por vez, confirme meu sistema operacional e explique o que devo ver. Quero assistir no modo Normal primeiro. Só diga que passou depois de ver a saída real do teste.
 
@@ -51,3 +66,27 @@ Você pode enviar o link deste README, anexar o [guia em PDF](guia/guia-agente-q
 O executor deste beta roda os critérios fixos da demo, não qualquer site. A IA pode ajudar a adaptar critérios, mas não aprova sem prova. Teste só local ou homologação autorizada com contas sintéticas; nunca em produção. Não publique senhas, convites ou dados privados.
 
 No roadmap: critérios reaproveitáveis; cenários independentes e investigação de falhas inspirada no [Playwright](https://github.com/microsoft/playwright); reaproveitar passos estáveis e usar IA só para ajudar a entender mudanças de tela, como no [Stagehand](https://github.com/browserbase/stagehand); e sugerir lacunas de aceite com orçamento de passos e tempo, como referência no [Browser Use](https://github.com/browser-use/browser-use). Não são recursos do beta atual. Contribuições com critério observável e prova reproduzível são bem-vindas.
+
+
+## Compartilhe com seu time
+
+**LinkedIn**
+
+```text
+Publiquei um beta do Agente de QA com IA, da série Engenharia em Voz Alta.
+A demo roda critérios de aceite num navegador real e registra evidências por etapa, sem substituir o QA.
+Se testar com seu time, quero saber o que funcionou e onde vocês travaram.
+https://github.com/Garbiati/agente-qa-ia/releases/tag/v0.1.1
+```
+
+**WhatsApp ou Discord de QA**
+
+```text
+Pessoal de QA, fiz uma demo local que roda critérios de aceite no navegador e gera um relatório com prints. Quem topar testar: https://github.com/Garbiati/agente-qa-ia/releases/tag/v0.1.1
+```
+
+## Quem já testou
+
+Testou a demo? [Abra uma issue](https://github.com/Garbiati/agente-qa-ia/issues/new) contando em qual IA rodou, se passou nos 7 critérios e onde travou, se for o caso. Não anexe senhas, tokens ou URLs internas.
+
+Se a demo te ajudou, [deixa uma ⭐ no repositório](https://github.com/Garbiati/agente-qa-ia) — é assim que outros QAs encontram o projeto.
